@@ -4,7 +4,7 @@ The last completed season of tennis as CSV, free to use under the [AcesAPI Sampl
 
 **Download:** the latest `acesapi-season-pack.zip` from this repository's [season-pack release](https://github.com/sports-data-hq/acesapi-mcp/releases/tag/season-pack). `preview/` holds the first 100 rows of a few files.
 
-Seasons: 2025. Season naming: the calendar year. Competitions, by their API id: atp, wta. No odds, props or play-by-play: those, every earlier season and live data are on the API, free to start at https://acesapi.com/signup?utm_source=github&utm_medium=pack&utm_campaign=acesapi-pack.
+Seasons: 2025, 2026. Season naming: the calendar year. Competitions, by their API id: atp, wta. No odds, props or play-by-play: those, every earlier season and live data are on the API, free to start at https://acesapi.com/signup?utm_source=github&utm_medium=pack&utm_campaign=acesapi-pack.
 
 ## Files
 
@@ -14,6 +14,10 @@ Seasons: 2025. Season naming: the calendar year. Competitions, by their API id: 
 | `acesapi-atp-2025-players.csv` | 293 |
 | `acesapi-atp-2025-rankings.csv` | 150 |
 | `acesapi-atp-2025-tournaments.csv` | 61 |
+| `acesapi-atp-2026-matches.csv` | 3,876 |
+| `acesapi-atp-2026-players.csv` | 292 |
+| `acesapi-atp-2026-rankings.csv` | 150 |
+| `acesapi-atp-2026-tournaments.csv` | 59 |
 | `acesapi-wta-2025-matches.csv` | 5,860 |
 | `acesapi-wta-2025-players.csv` | 547 |
 | `acesapi-wta-2025-rankings.csv` | 150 |
