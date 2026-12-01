@@ -11,7 +11,7 @@ Tennis analysis skills on AcesAPI: game previews, player and team research, and 
 
 ## Data it sends
 
-The skills call the AcesAPI MCP server at `mcp.acesapi.com`. Each call sends the tool name and its inputs (teams, players, dates, seasons) with your AcesAPI API key, and returns data. Nothing from your files or conversation is sent beyond what a tool call needs. Calls use credits on your AcesAPI account; a free key at https://acesapi.com/signup includes monthly credits.
+The skills call the AcesAPI MCP server at `mcp.acesapi.com`. Each call sends the tool name and its inputs (teams, players, dates, seasons) with your AcesAPI API key, and returns data. Nothing from your files or conversation is sent beyond what a tool call needs. Calls use credits on your AcesAPI account; a free key at https://acesapi.com/signup?utm_source=github&utm_medium=plugin-readme&utm_campaign=tennis-data includes monthly credits.
 
 Privacy policy: https://acesapi.com/privacy
 
