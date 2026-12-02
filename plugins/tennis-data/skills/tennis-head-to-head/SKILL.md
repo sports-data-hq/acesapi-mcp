@@ -11,7 +11,7 @@ metadata:
 Head-to-head records are the favourite talking point and a weak predictor. This skill reports the record accurately, decides whether it can carry any signal, and puts it next to ratings, which usually matter more.
 
 ## Before you start
-- For anything across games, seasons or players, apply the sports-data-preflight checks first (ids from search, the season convention, one league, enough data).
+- For anything across games, seasons or players, apply the data checks in data-pipeline first (ids from search, the season convention, one league, enough data).
 - Tools come from the AcesAPI MCP server (`https://mcp.acesapi.com/mcp`). Call them; never fill in a number from memory.
 - Player ids from `search_players(name)` (1 cr); search the right tour. The ATP is the default; pass `league: "wta"` for women's matches. Season is the calendar year. There are no serve or return statistics in the data.
 - Walkovers are listed but not counted as wins; incomplete records are not counted. Retirements count as results.

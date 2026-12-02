@@ -11,7 +11,7 @@ metadata:
 Surface matters in tennis, and small records mislead. This skill sets a player's results and our Elo by surface side by side, with matches counted, from AcesAPI.
 
 ## Before you start
-- For anything across games, seasons or players, apply the sports-data-preflight checks first (ids from search, the season convention, one league, enough data).
+- For anything across games, seasons or players, apply the data checks in data-pipeline first (ids from search, the season convention, one league, enough data).
 - Tools come from the AcesAPI MCP server (`https://mcp.acesapi.com/mcp`). Call them; never fill in a number from memory.
 - Seasons are calendar years (2025). ATP is the default; pass `league: "wta"` for the WTA. Players from `search_players(name)` (1 cr).
 - `get_surface_splits(player_id, season, by_season)` (3 cr) returns wins, losses, win rate, sets, share of games won, tiebreaks, deciding sets and 6-0 sets by surface (hard, clay, grass, carpet), plus the current surface ratings. Surface comes from our tournament reference and is null where unknown.

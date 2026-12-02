@@ -11,7 +11,7 @@ metadata:
 A bracket turns match probabilities into title chances, and draw luck matters. This skill simulates a tournament's draw from our Elo ratings, shows round-by-round probabilities and the toughest paths, and states exactly how it did it. It is our model, not the market's.
 
 ## Before you start
-- For anything across games, seasons or players, apply the sports-data-preflight checks first (ids from search, the season convention, one league, enough data).
+- For anything across games, seasons or players, apply the data checks in data-pipeline first (ids from search, the season convention, one league, enough data).
 - Tools come from the AcesAPI MCP server (`https://mcp.acesapi.com/mcp`). Call them; never fill in a number from memory.
 - Player ids from `search_players(name)` (1 cr); search the right tour. The ATP is the default; pass `league: "wta"` for women's matches. Season is the calendar year. There are no serve or return statistics in the data.
 - Tournament ids look like "188-2025" (Wimbledon 2025), from `list_tournaments(season)` (1 cr). The draw must exist: `get_tournament` returns matches by round, with seeds. If the draw has not been published, say so and stop; do not make up a bracket.

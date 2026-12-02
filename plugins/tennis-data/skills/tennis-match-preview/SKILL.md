@@ -11,7 +11,7 @@ metadata:
 A one-page preview of one singles match from live AcesAPI calls. The ATP is the default; pass `league: "wta"` for women's matches. It goes past the ranking to what an analyst checks: surface Elo, how each player wins games, tiebreak and deciding-set record, who the player has beaten, workload and layoffs, and what the head to head says on this surface.
 
 ## Before you start
-- For anything across games, seasons or players, apply the sports-data-preflight checks first (ids from search, the season convention, one league, enough data).
+- For anything across games, seasons or players, apply the data checks in data-pipeline first (ids from search, the season convention, one league, enough data).
 - Tools come from the AcesAPI MCP server (`https://mcp.acesapi.com/mcp`). Call them; never recall a ranking or record.
 - There are no serve or return statistics in the data (no aces, holds, breaks, first-serve percentage). Do not invent them. The proxies below are counted from scores, and the answer should say they are proxies.
 - Season is the calendar year. Player ids from `search_players(name)` (1 cr); search the right tour. Scores are written winner first ("7-6(2) 6-4"; the bracket is the loser's tiebreak points).
