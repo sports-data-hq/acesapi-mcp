@@ -2,7 +2,7 @@
 name: tennis-head-to-head
 description: "Use when the user asks about two tennis players' record against each other, in fan or analyst wording: 'Federer vs Murray record', 'who has the edge in the rivalry', 'how often have they met', 'has Gauff ever beaten Swiatek', 'their record on hard', 'do they split sets', 'lifetime head to head'. Use this whenever two players and their past meetings come up. With no players named ('what's their record', 'who usually wins'), load it anyway, then ask which two players. Load this skill first, before calling any data tool, for short fragments and follow-ups too; it says which tools to call. Shows the record, by surface and round, every meeting's score, and sets it against current ratings and rankings with the caveat that ratings usually beat head-to-head. Not for a full match preview or prediction (see tennis-match-preview), a draw simulation (see tennis-tournament-simulation), one player's surface record (see tennis-surface-form) or rankings lists (call get_rankings)."
 metadata:
-  version: 2.2.0
+  version: 2.2.1
   author: SportsDataHQ
 ---
 
@@ -15,6 +15,7 @@ Head-to-head records are the favourite talking point and a weak predictor. This 
 - Tools come from the AcesAPI MCP server (`https://mcp.acesapi.com/mcp`). Call them; never fill in a number from memory.
 - Player ids from `search_players(name)` (1 cr); search the right tour. The ATP is the default; pass `league: "wta"` for women's matches. Season is the calendar year. There are no serve or return statistics in the data.
 - Walkovers are listed but not counted as wins; incomplete records are not counted. Retirements count as results.
+- Every meeting, score and "won N of the last M" you write comes from the `get_head_to_head` meetings list, counted from that list. Never add or recount a meeting from memory; if a meeting the user mentions is missing, say it is not in the data.
 
 ## Default path (about 15 credits)
 1. **Resolve both players.** `search_players(name)` (1 cr each).
