@@ -8,6 +8,47 @@
 
 Website: https://acesapi.com?utm_source=github&utm_medium=readme&utm_campaign=acesapi-mcp · Docs: https://acesapi.com/docs?utm_source=github&utm_medium=readme&utm_campaign=acesapi-mcp · Get a key: https://acesapi.com/signup?utm_source=github&utm_medium=readme&utm_campaign=acesapi-mcp
 
+## First call in plain Python
+
+No package needed: standard library only. Set `ACESAPI_API_KEY` to your key (free at https://acesapi.com/signup) and run this. `search_players` costs 1 credit.
+
+```python
+import json, os, urllib.request
+
+req = urllib.request.Request(
+    "https://mcp.acesapi.com/v1/search_players",
+    data=json.dumps({"name": "sinner"}).encode(),
+    headers={"x-api-key": os.environ["ACESAPI_API_KEY"], "content-type": "application/json"},
+)
+with urllib.request.urlopen(req) as resp:
+    data = json.load(resp)["data"]
+    print("credits left:", resp.headers["x-credits-remaining"])
+rows = next(v for v in data.values() if isinstance(v, list))
+for row in rows[:5]:
+    print(row)
+```
+
+Every tool works the same way: POST https://mcp.acesapi.com/v1/<tool>, JSON in, `{"data": ...}` out, with `X-Credits-Used` and `X-Credits-Remaining` headers.
+
+## AcesAPI at a glance
+
+- Tennis data and odds API: ATP and WTA tennis since 2007: sets, draws, rankings, head to head, surface Elo, sportsbook lines.
+- 14 tools, every one on the free plan. Each call costs 1 to 5 credits; the table below has every price.
+- Free: 500 credits every month, no card. Plans: Starter $19/month (10,000 credits), Pro $49/month (30,000 credits), Scale $149/month (125,000 credits), Business $299/month (300,000 credits). Top-ups: 400 credits per $1, from $5.
+- MCP server: https://mcp.acesapi.com/mcp?key=YOUR_API_KEY (or the key in an `x-api-key` header; Claude and ChatGPT connect with a sign-in instead)
+- REST: POST https://mcp.acesapi.com/v1/<tool> with your key in an `x-api-key` header and the arguments as a JSON body.
+- Python: `pip install acesapi`. JavaScript: `npm install acesapi`
+- Matches: Since 2007. ATP and WTA singles, main draws from 2007 and qualifying from 2022, with every set and tiebreak score.
+- Rankings: Weekly. The weekly top 100 to 150 for both tours since 2007, 35 to 49 lists a year.
+- Ratings: By surface. Our Elo for every player, overall and on hard, clay and grass, before and after every match.
+
+| Credits | Tools |
+| --- | --- |
+| 1 | list_tournaments, search_players |
+| 2 | get_tournament, get_matches, get_schedule, get_match, get_rankings, get_ratings |
+| 3 | get_head_to_head, get_surface_splits, get_player_stats |
+| 5 | get_odds, get_player, get_player_matches |
+
 ```
 You:    "What is Carlos Alcaraz's record on clay against top-10 players?"
 Claude: [calls get_surface_splits]
